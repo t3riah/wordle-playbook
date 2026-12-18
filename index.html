@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wordle Playbook</title>
+  <meta name="description" content="An interactive Wordle playbook: grade your opener, sweep the alphabet, break rhyming traps, and play the current New York Times game well." />
+  <link rel="canonical" href="https://wordle.no13thfloor.org/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Wordle Playbook" />
+  <meta property="og:description" content="An interactive Wordle playbook: grade your opener, sweep the alphabet, break rhyming traps, and play the current New York Times game well." />
+  <meta property="og:url" content="https://wordle.no13thfloor.org/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #f7f5f0;
+      --surface: #fcfbf8;
+      --ink: #1a1918;
+      --ink-muted: #56534e;
+      --rule: #d4cfc5;
+      --rule-strong: #1a1918;
+      --green: #538d4e;
+      --green-tint: #eef4ed;
+      --yellow: #b59f3b;
+      --yellow-tint: #f8f5e6;
+      --gray: #787c7e;
+      --ash: #46484a;
+      --tile-border: #c9c4ba;
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    /* Sticky Print Header */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Layout & Masthead */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    .masthead {
+      padding-bottom: 2rem;
+      border-bottom: 2px solid var(--rule-strong);
+      margin-bottom: 3rem;
+    }
+
+    .dateline {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5.2vw, 3.35rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .deck {
+      max-width: 65ch;
+      color: var(--ink-muted);
+      font-size: 1.08rem;
+      font-style: italic;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.75rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 76px;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-intro {
+      color: var(--ink-muted);
+      font-size: 1rem;
+      max-width: 68ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+    }
+
+    /* Wordle Tiles */
+    .tile-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .tile {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      border: 1px solid var(--tile-border);
+      background: #ffffff;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .tile.sm {
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
+    }
+
+    .tile.green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .tile.yellow {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #ffffff;
+    }
+
+    .tile.gray {
+      background: var(--gray);
+      border-color: var(--gray);
+      color: #ffffff;
+    }
+
+    .tile.ash {
+      background: var(--ash);
+      border-color: var(--ash);
+      color: #ffffff;
+    }
+
+    @keyframes tileFlip {
+      0% { transform: scaleY(0.2); opacity: 0.45; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .tile.flip {
+      animation: tileFlip 0.22s ease-out forwards;
+    }
+
+    /* Controls */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-choice {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn-choice:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-choice.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 340px;
+      margin-bottom: 0.5rem;
+    }
+
+    .word-input {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .btn-submit {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 0.5rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: #33312e;
+    }
+
+    .error-text {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #9e2a2b;
+      min-height: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Section 1: Opener Lab */
+    .grader-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (min-width: 680px) {
+      .grader-grid {
+        grid-template-columns: 270px 1fr;
+        align-items: start;
+      }
+    }
+
+    .grader-summary {
+      padding: 1.25rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .grade-stamp {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .grade-letter {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .grade-letter.grade-high { color: var(--green); }
+    .grade-letter.grade-mid { color: #8c7a26; }
+    .grade-letter.grade-low { color: var(--gray); }
+
+    .grade-pts {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .score-caption {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .verdict-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--rule);
+      background: #ffffff;
+    }
+
+    .verdict-tag.strong {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-tint);
+    }
+
+    .verdict-tag.mixed {
+      border-color: var(--yellow);
+      color: #7d6d22;
+      background: var(--yellow-tint);
+    }
+
+    .verdict-tag.weak {
+      border-color: var(--gray);
+      color: var(--gray);
+    }
+
+    .metrics-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-item {
+      border: 1px solid var(--rule);
+      padding: 0.7rem 0.85rem;
+      background: var(--paper);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .metric-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+      line-height: 1.35;
+    }
+
+    .verdict-copy {
+      font-size: 0.98rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pairing-note {
+      border-left: 3px solid var(--green);
+      background: var(--green-tint);
+      padding: 0.75rem 1rem;
+      font-size: 0.94rem;
+    }
+
+    /* Section 2: 10-Letter Sweep & A-Z Grid */
+    .sweep-box {
+      margin-bottom: 1.5rem;
+    }
+
+    .sweep-stage {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .sweep-stat {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--green);
+      background: var(--green-tint);
+    }
+
+    .sweep-divider {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .sweep-note {
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 58ch;
+      margin-top: 0.2rem;
+    }
+
+    .kb-header {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .kb-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .kb-header p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .kb-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0.75rem 0 1rem;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .kb-key {
+      min-width: 28px;
+      flex: 0 1 42px;
+      height: 44px;
+      border: 1px solid transparent;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kb-key.tier-1 { background: var(--green); }
+    .kb-key.tier-2 { background: var(--yellow); }
+    .kb-key.tier-3 { background: var(--gray); }
+    .kb-key.tier-4 { background: var(--ash); }
+
+    .kb-key.selected {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .letter-readout {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .letter-readout h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .letter-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .letter-readout p {
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* Section 3: Trap-Breaker Drill */
+    .drill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .drill-status {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .drill-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 700px) {
+      .drill-grid {
+        grid-template-columns: 255px 1fr;
+        align-items: start;
+      }
+    }
+
+    .board-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .board-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+      text-align: center;
+    }
+
+    .cand-section {
+      margin: 0.85rem 0 1rem;
+    }
+
+    .cand-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .cand-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .cand-item {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .cand-item.out {
+      opacity: 0.36;
+      text-decoration: line-through;
+    }
+
+    .cand-item.left {
+      border-color: var(--green);
+      background: var(--green-tint);
+      color: var(--green);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--rule);
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .choice-btn.best {
+      border-color: var(--green);
+      background: var(--green-tint);
+    }
+
+    .choice-btn.suboptimal {
+      border-color: var(--yellow);
+      background: var(--yellow-tint);
+    }
+
+    .choice-word {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+    }
+
+    .choice-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .feedback-box {
+      display: none;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.95rem;
+      border-left: 3px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.best {
+      border-left-color: var(--green);
+      background: var(--green-tint);
+    }
+
+    .feedback-box.suboptimal {
+      border-left-color: var(--yellow);
+      background: var(--yellow-tint);
+    }
+
+    /* Section 4: Six Rules */
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .rule-item {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 1.25rem;
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .rule-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+
+    .rule-item p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">The Wordle Playbook</a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#opener-lab" class="nav-link active">Opener Lab</a>
+        <a href="#letter-sweep" class="nav-link">10-Letter Sweep</a>
+        <a href="#trap-drill" class="nav-link">Trap Drill</a>
+        <a href="#six-rules" class="nav-link">Six Rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <div class="masthead">
+      <div class="dateline">A Practical Pamphlet on Five-Letter Hubris / Revised for the 2026 NYT Word List</div>
+      <h1>The Wordle Playbook</h1>
+      <p class="deck">
+        Every morning, millions of otherwise sensible adults stare at five empty squares and try to outwit the English language, a tongue cobbled together by Norman conquerors, drunken medieval printers, and people who thought "colonel" needed an invisible R. If your streak keeps dying on Turn 6, the problem is rarely your vocabulary. It is your opening habit, your fondness for vowels, and your touching faith that this time the word is definitely WATCH.
+      </p>
+    </div>
+
+    <!-- SECTION 1: OPENER LAB -->
+    <section id="opener-lab">
+      <span class="section-kicker">Part I / The Opening Gambit</span>
+      <h2>The Opener Lab</h2>
+      <p class="section-intro">
+        Most people pick a starting word the way they pick a lucky bowling shirt: out of superstition and mild stubbornness. Four-vowel starters like ADIEU feel productive because they light up yellow squares, yet they leave the actual skeleton of the word untouched. Pick a preset below, or type your own morning ritual into the box to see how it holds up under scrutiny.
+      </p>
+
+      <div class="panel">
+        <div class="btn-group" id="presetButtons" role="group" aria-label="Preset openers">
+          <button class="btn-choice active" data-word="SLATE">SLATE</button>
+          <button class="btn-choice" data-word="CRANE">CRANE</button>
+          <button class="btn-choice" data-word="TRACE">TRACE</button>
+          <button class="btn-choice" data-word="SALET">SALET</button>
+          <button class="btn-choice" data-word="CLASP">CLASP</button>
+          <button class="btn-choice" data-word="ADIEU">ADIEU</button>
+          <button class="btn-choice" data-word="AUDIO">AUDIO</button>
+          <button class="btn-choice" data-word="JAZZY">JAZZY</button>
+        </div>
+
+        <div class="input-row">
+          <input
+            type="text"
+            id="customOpenerInput"
+            class="word-input"
+            maxlength="5"
+            placeholder="YOUR WORD"
+            aria-label="Enter a 5-letter opener"
+          />
+          <button id="gradeBtn" class="btn-submit">Grade</button>
+        </div>
+        <div id="inputError" class="error-text" role="alert"></div>
+
+        <div class="grader-grid">
+          <div class="grader-summary">
+            <div class="tile-row" id="openerTiles"></div>
+            <div>
+              <div class="grade-stamp">
+                <span class="grade-letter grade-high" id="openerGrade">S</span>
+                <span class="grade-pts" id="openerScore">(96/100)</span>
+              </div>
+              <div class="score-caption">Editorial Assessment</div>
+            </div>
+            <div class="verdict-tag strong" id="openerTag">Workhorse</div>
+          </div>
+
+          <div>
+            <div class="metrics-list">
+              <div class="metric-item">
+                <div class="metric-label">Letter Uniqueness</div>
+                <div class="metric-value" id="metricUnique">5 of 5</div>
+                <div class="metric-note" id="metricUniqueNote">No repeated passengers</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Consonant / Vowel</div>
+                <div class="metric-value" id="metricBalance">3C / 2V</div>
+                <div class="metric-note" id="metricBalanceNote">Proper structural ratio</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Frequency Power</div>
+                <div class="metric-value" id="metricFreq">45 / 50</div>
+                <div class="metric-note" id="metricFreqNote">5 top-tier letters</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Positional Strength</div>
+                <div class="metric-value" id="metricSlots">High</div>
+                <div class="metric-note" id="metricSlotsNote">S in slot 1, E in slot 5</div>
+              </div>
+            </div>
+
+            <p class="verdict-copy" id="openerVerdict"></p>
+            <div class="pairing-note" id="openerPairing"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 10-LETTER SWEEP & A-Z LETTER POWER MAP -->
+    <section id="letter-sweep">
+      <span class="section-kicker">Part II / Reconnaissance</span>
+      <h2>The 10-Letter Sweep and A-Z Power Map</h2>
+      <p class="section-intro">
+        Unless Turn 1 hands you four green tiles and a reason to believe in providence, treat your first two guesses as a matched pair. Testing ten distinct, common letters clears out the vast majority of the dictionary before you ever have to guess an actual answer.
+      </p>
+
+      <div class="panel sweep-box">
+        <div class="btn-group" id="sweepButtons" role="group" aria-label="Two-word opening pairs">
+          <button class="btn-choice active" data-pair="0">SLATE + CRONY</button>
+          <button class="btn-choice" data-pair="1">CRANE + TOILS</button>
+          <button class="btn-choice" data-pair="2">TRACE + LIONS</button>
+          <button class="btn-choice" data-pair="3">SALET + CRONY</button>
+        </div>
+
+        <div class="sweep-stage">
+          <div class="sweep-stat" id="sweepStat">Exposes ~91% of common Wordle solutions</div>
+          <div class="tile-row" id="sweepRow1"></div>
+          <div class="sweep-divider">Followed by Turn 2 (Zero Letter Overlap)</div>
+          <div class="tile-row" id="sweepRow2"></div>
+          <p class="sweep-note" id="sweepNote"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kb-header">
+          <h3>The A-Z Letter Power Map</h3>
+          <p>
+            Not all twenty-six letters pull their weight. Click any key to inspect its standing in five-letter English words.
+          </p>
+        </div>
+
+        <div class="kb-legend">
+          <span><span class="swatch" style="background: var(--green);"></span>Workhorses</span>
+          <span><span class="swatch" style="background: var(--yellow);"></span>Dependables</span>
+          <span><span class="swatch" style="background: var(--gray);"></span>Specialists</span>
+          <span><span class="swatch" style="background: var(--ash);"></span>Dead Weight</span>
+        </div>
+
+        <div class="keyboard" id="letterKeyboard" role="group" aria-label="A to Z letter frequency map"></div>
+
+        <div class="letter-readout">
+          <div class="tile green" id="readoutTile">E</div>
+          <div>
+            <h4 id="readoutTitle">E: Workhorse</h4>
+            <div class="letter-meta" id="readoutMeta">Common in Slot 5 and Slot 4</div>
+            <p id="readoutBody"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TRAP-BREAKER DRILL -->
+    <section id="trap-drill">
+      <span class="section-kicker">Part III / Damage Control</span>
+      <h2>The Trap-Breaker Drill</h2>
+      <p class="section-intro">
+        Four green tiles look like victory right up until you realize six different rhymes fit the remaining blank. Guessing them one by one is not strategy; it is a slow-motion mugging. Try all three scenarios below to see how a cold-blooded burner word saves a streak.
+      </p>
+
+      <div class="panel">
+        <div class="drill-bar">
+          <div class="btn-group" id="drillTabs" style="margin-bottom: 0;">
+            <button class="btn-choice active" data-idx="0">1. The _ATCH Trap</button>
+            <button class="btn-choice" data-idx="1">2. The _IGHT Trap</button>
+            <button class="btn-choice" data-idx="2">3. Hard Mode _O_E_</button>
+          </div>
+          <div class="drill-status">
+            <span id="drillScore">0 / 3 Cleared</span>
+            <button class="btn-choice" id="resetDrillBtn" style="padding: 0.3rem 0.6rem;">Reset</button>
+          </div>
+        </div>
+
+        <div class="drill-grid">
+          <div class="board-box">
+            <div class="board-label" id="drillCaption"></div>
+            <div id="drillBoard" style="display: flex; flex-direction: column; gap: 6px;"></div>
+          </div>
+
+          <div>
+            <h3 id="drillHeading" style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.35rem;"></h3>
+            <p id="drillPrompt" style="font-size: 0.95rem; color: var(--ink-muted);"></p>
+
+            <div class="cand-section">
+              <div class="cand-heading" id="candHeading"></div>
+              <div class="cand-list" id="candList"></div>
+            </div>
+
+            <div class="choice-list" id="drillChoices"></div>
+            <div class="feedback-box" id="drillFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SIX RULES FOR THE CURRENT NYT GAME -->
+    <section id="six-rules">
+      <span class="section-kicker">Part IV / The 2026 Field Manual</span>
+      <h2>Six Rules for the Current NYT Game</h2>
+      <p class="section-intro">
+        Wordle is no longer the quiet, finite parlor game Josh Wardle built in 2021. The New York Times has quietly widened the fences and started recycling the furniture. Keep these six realities in mind before you blame the keyboard.
+      </p>
+
+      <div class="rules-list">
+        <article class="rule-item">
+          <span class="rule-num">RULE 01</span>
+          <h3>The 2,315-word garden is no longer closed.</h3>
+          <p>
+            <a href="/palak-shah/">Palak Shah</a>'s original 2,315-word answer list is still the backbone of the game, yet it is no longer the border wall. NYT editor Tracy Bennett now draws from a broader curated pool of roughly 3,200 words tracked by WordleBot. If a word sounds faintly plausible, it is on the menu.
+          </p>
+        </article>
+
+        <article class="rule-item">
+          <span class="rule-num">RULE 02</span>
+          <h3>Expect the occasional linguistic gargoyle.</h3>
+          <p>
+            Ever since GUANO broke the seal in March 2023 (a fittingly messy precedent, courtesy of Quechua via Spanish), outside-the-list additions have surged. Rarer creatures like DRECK, PSHAW, and PRATE now wander onto the board without warning. Do not dismiss an ugly word simply because it feels beneath you.
+          </p>
+        </article>
+
+        <article class="rule-item">
+          <span class="rule-num">RULE 03</span>
+          <h3>Repeats are officially back.</h3>
+          <p>
+            On Groundhog Day (February 2, 2026), the Times celebrated the holiday by bringing back CIGAR, the very first Wordle answer from 2021. Past solutions can and do return now, which means cross-referencing old answer archives is officially a fool's errand.
+          </p>
+        </article>
+
+        <article class="rule-item">
+          <span class="rule-num">RULE 04</span>
+          <h3>Consonants build the house; vowels merely rent the rooms.</h3>
+          <p>
+            English spelling is a chaotic museum of Great Vowel Shifts, which is why vowels are mostly interchangeable wallpaper. Once you pin down three consonants, the vowels almost always confess on their own. Spend your early turns on the framing, not the drapes.
+          </p>
+        </article>
+
+        <article class="rule-item">
+          <span class="rule-num">RULE 05</span>
+          <h3>Burn a turn to save your streak.</h3>
+          <p>
+            In Normal Mode, sacrificing Guess 3 to test four consonants at once beats playing Russian roulette with _ATCH or _IGHT. It feels slightly cowardly to type a word you know cannot win, right up until it hands you a painless win on Turn 4.
+          </p>
+        </article>
+
+        <article class="rule-item">
+          <span class="rule-num">RULE 06</span>
+          <h3>Beware the double letter.</h3>
+          <p>
+            English has a quiet, stubborn affection for doubled E, O, L, and S (consider GEESE, SAPPY, or MUMMY), and the human brain will ignore that possibility until Guess 5. Whenever the remaining consonants look suspiciously thin, assume a letter you already found is pulling a double shift.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>The Wordle Playbook / <a href="/palak-shah/">Palak Shah and the list that makes Wordle work</a></span>
+      <span>Printed for the morning commute. Zero cookies, zero tracking, zero em dashes.</span>
+    </footer>
+  </main>
+
+  <script>
+    /* ========================================================================
+       DATA TABLES & FREQUENCY TIERS
+       ======================================================================== */
+    const VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
+
+    const LETTER_SCORES = {
+      E: 10, A: 9.6, R: 9.2, O: 8.8, T: 8.6, L: 8.4, I: 8.2, S: 8.0, N: 7.8, C: 7.5,
+      U: 6.4, Y: 6.2, D: 6.0, H: 5.8, P: 5.6, M: 5.4, G: 5.0, B: 4.8,
+      F: 4.2, K: 4.0, W: 3.4, V: 2.8,
+      Z: 1.8, X: 1.6, Q: 1.2, J: 1.2
+    };
+
+    /* 4 Tiers: 1 = Workhorses, 2 = Dependables, 3 = Specialists, 4 = Dead Weight */
+    const LETTER_DATA = {
+      E: { tier: 1, label: 'Workhorse', slots: 'Slot 5 and Slot 4', tip: 'The undisputed landlord of English spelling. Half of five-letter words seem to keep a silent E tacked onto the back purely out of habit.' },
+      A: { tier: 1, label: 'Workhorse', slots: 'Slot 2 and Slot 3', tip: 'The most dependable middle vowel in the language, quietly holding together everything from SLATE to GUANO.' },
+      R: { tier: 1, label: 'Workhorse', slots: 'Slot 2 and Slot 5', tip: 'Shows up relentlessly in opening blends (CR, TR, BR) and -ER endings. Ignoring R on Turn 1 is like refusing to check the weather.' },
+      O: { tier: 1, label: 'Workhorse', slots: 'Slot 2 and Slot 3', tip: 'Old, round, and everywhere. If A and E both strike out on Turn 1, O is almost certainly lurking in the middle.' },
+      T: { tier: 1, label: 'Workhorse', slots: 'Slot 1 and Slot 5', tip: 'A tireless consonant that happily bookends English words, from TRACE to SALET to the dreaded _IGHT family.' },
+      L: { tier: 1, label: 'Workhorse', slots: 'Slot 2 and Slot 4', tip: 'Slippery, common, and fond of doubling itself when you are least prepared for it.' },
+      I: { tier: 1, label: 'Workhorse', slots: 'Slot 3 and Slot 2', tip: 'A slender, high-yield vowel that pairs nicely with Turn 2 sweeps once A and E have done their duty.' },
+      S: { tier: 1, label: 'Workhorse', slots: 'Slot 1', tip: 'The reigning champion of Slot 1. Just do not park it in Slot 5 on Turn 1, because Wordle still refuses to count ordinary four-letter plurals.' },
+      N: { tier: 1, label: 'Workhorse', slots: 'Slot 4 and Slot 5', tip: 'Loves the back half of a word (-ON, -IN, -NT, -ND). Quietly indispensable.' },
+      C: { tier: 1, label: 'Workhorse', slots: 'Slot 1 and Slot 4', tip: 'A linguistic shape-shifter (sometimes K, sometimes S, sometimes teamed up with H) that earns its keep in almost every opening pair.' },
+      U: { tier: 2, label: 'Dependable', slots: 'Slot 2 and Slot 3', tip: 'Useful on Turn 2, rarely worth burning a Turn 1 slot on. It is the vowel equivalent of a spare tire.' },
+      Y: { tier: 2, label: 'Dependable', slots: 'Slot 5', tip: 'A part-time vowel that almost always camps out in Slot 5 (CRONY, SAPPY, GUNKY). Check it early if the standard vowels miss.' },
+      D: { tier: 2, label: 'Dependable', slots: 'Slot 5 and Slot 1', tip: 'Even without regular -ED past tenses, D turns up constantly in -ND, -LD, and -RD endings.' },
+      H: { tier: 2, label: 'Dependable', slots: 'Slot 2 and Slot 5', tip: 'Rarely travels alone; it prefers to cling to C, S, T, W, or G like an anxious chaperone.' },
+      P: { tier: 2, label: 'Dependable', slots: 'Slot 1 and Slot 5', tip: 'Crisp, plosive, and especially handy for Hard Mode players trying to steer clear of rhyme traps.' },
+      M: { tier: 2, label: 'Dependable', slots: 'Slot 1 and Slot 3', tip: 'A solid mid-tier consonant that frequently decides whether your morning ends in MATCH or misery.' },
+      G: { tier: 2, label: 'Dependable', slots: 'Slot 1 and Slot 5', tip: 'Often silent inside -IGHT traps, where it sits around contributing nothing to the pronunciation and everything to your blood pressure.' },
+      B: { tier: 2, label: 'Dependable', slots: 'Slot 1', tip: 'Mostly a front-door consonant (BATCH, BRAVE, BUMPS). Rarely worth testing until the workhorses are accounted for.' },
+      F: { tier: 3, label: 'Specialist', slots: 'Slot 1', tip: 'A polite, front-loaded consonant that shows up just often enough (FIGHT, FLUSH) to punish you for forgetting it.' },
+      K: { tier: 3, label: 'Specialist', slots: 'Slot 5', tip: 'A Viking import that loves the end of a word (-CK, -NK, -RK). Save it for the middle innings.' },
+      W: { tier: 3, label: 'Specialist', slots: 'Slot 1', tip: 'Literally a double-U, yet it acts like a cranky consonant in Slot 1, usually waiting inside WATCH or WIGHT.' },
+      V: { tier: 3, label: 'Specialist', slots: 'Slot 3 and Slot 1', tip: 'A late-game specialist. If V is in the word, the rest of the board will usually look strangely empty.' },
+      Z: { tier: 4, label: 'Dead Weight', slots: 'Slot 3 and Slot 4', tip: 'The Scrabble player\'s fantasy and the Wordle player\'s folly. Leave Z in the drawer until every sensible letter is dead.' },
+      X: { tier: 4, label: 'Dead Weight', slots: 'Slot 5 and Slot 2', tip: 'A pretentious Greek-Latin hybrid that shows up in BOXER and little else. Never invite it to Turn 1.' },
+      Q: { tier: 4, label: 'Dead Weight', slots: 'Slot 1', tip: 'A letter so needy it legally requires a U to escort it across the street. Ignore it until desperation sets in.' },
+      J: { tier: 4, label: 'Dead Weight', slots: 'Slot 1', tip: 'A sixteenth-century invention that barely made the alphabet in time. Starting with J is a cry for help.' }
+    };
+
+    const PRESET_NOTES = {
+      SLATE: {
+        tag: 'Workhorse',
+        tagClass: 'strong',
+        verdict: 'SLATE is a workmanlike English stalwart (originally Old French esclate, a splinter of stone) that puts five top-ten letters in their favorite chairs: S at the front, E at the back, and zero wasted motion.',
+        pair: 'CRONY',
+        pairText: 'Follow SLATE with CRONY if the board goes gray. Together they sweep ten distinct letters and leave almost nowhere for the answer to hide.'
+      },
+      CRANE: {
+        tag: 'Workhorse',
+        tagClass: 'strong',
+        verdict: 'CRANE (the bird, the machine, and the thing your neck does over a bad board) balances three elite consonants with A and E. No glamour, just ruthless efficiency.',
+        pair: 'TOILS',
+        pairText: 'Pair CRANE with TOILS on Turn 2 to cover T, O, I, L, and S with zero overlap.'
+      },
+      TRACE: {
+        tag: 'Workhorse',
+        tagClass: 'strong',
+        verdict: 'TRACE puts T, R, C, A, and E in natural English slots and carves the answer pool into tidy, manageable fragments. Boring in the best possible way.',
+        pair: 'LIONS',
+        pairText: 'Pair TRACE with LIONS to test all ten Workhorse letters in two turns flat.'
+      },
+      SALET: {
+        tag: 'Solver Favorite',
+        tagClass: 'strong',
+        verdict: 'SALET (a fifteenth-century light helmet, because of course it is) is the darling of computer solvers. It uses the same five letters as SLATE, parking T at the end where it catches a surprising number of endings.',
+        pair: 'CRONY',
+        pairText: 'Pair SALET with CRONY to sweep C, R, O, N, and Y without repeating a single letter.'
+      },
+      CLASP: {
+        tag: 'Hard Mode Specialist',
+        tagClass: 'strong',
+        verdict: 'CLASP leans heavily on consonants (4C / 1V), which keeps Hard Mode players from stumbling into an early _A_E_ prison before they have enough information to escape.',
+        pair: 'TONER',
+        pairText: 'Follow CLASP with TONER to bring in T, O, N, E, and R on Turn 2.'
+      },
+      ADIEU: {
+        tag: 'Vowel Trap',
+        tagClass: 'mixed',
+        verdict: 'ADIEU is a lovely French loanword (literally "to God") that wastes four precious slots on vowels and tells you almost nothing about the consonant skeleton of the word. You will light up two yellow squares and still have forty candidates staring back at you.',
+        pair: 'SPORT',
+        pairText: 'If you cannot quit ADIEU, at least follow it immediately with SPORT or STERN to rescue the consonants you ignored.'
+      },
+      AUDIO: {
+        tag: 'Vowel Trap',
+        tagClass: 'mixed',
+        verdict: 'AUDIO suffers from the exact same hubris as ADIEU: four vowels, one lone D, and S, T, R, N, L, and C left sitting in the waiting room. It feels clever right up until Turn 4.',
+        pair: 'STERN',
+        pairText: 'Follow AUDIO with STERN to collect the five workhorse consonants you skipped.'
+      },
+      JAZZY: {
+        tag: 'Self-Sabotage',
+        tagClass: 'weak',
+        verdict: 'JAZZY repeats Z, opens with J, and treats Turn 1 as an act of pure self-sabotage. You are not playing Wordle so much as daring the universe to ruin your morning.',
+        pair: 'STORE',
+        pairText: 'Apologize to the board on Turn 2 with STORE or CRANE.'
+      }
+    };
+
+    /* ========================================================================
+       MODULE 1: THE OPENER LAB
+       ======================================================================== */
+    function computeGradeLetter(score) {
+      if (score >= 92) return { letter: 'S', cls: 'grade-high' };
+      if (score >= 84) return { letter: 'A', cls: 'grade-high' };
+      if (score >= 74) return { letter: 'B', cls: 'grade-mid' };
+      if (score >= 62) return { letter: 'C', cls: 'grade-mid' };
+      if (score >= 48) return { letter: 'D', cls: 'grade-low' };
+      return { letter: 'F', cls: 'grade-low' };
+    }
+
+    function gradeOpener(rawWord) {
+      const word = rawWord.toUpperCase().trim();
+      const letters = word.split('');
+      const unique = new Set(letters);
+      const uniqueCount = unique.size;
+
+      const vowelCount = letters.filter(ch => VOWELS.has(ch)).length;
+      const consonantCount = 5 - vowelCount;
+
+      let freqSum = 0;
+      let workhorseCount = 0;
+      let deadWeightCount = 0;
+      unique.forEach(ch => {
+        freqSum += (LETTER_SCORES[ch] || 2);
+        if (LETTER_DATA[ch] && LETTER_DATA[ch].tier === 1) workhorseCount++;
+        if (LETTER_DATA[ch] && LETTER_DATA[ch].tier === 4) deadWeightCount++;
+      });
+
+      const slotHits = [];
+      let slotScore = 0;
+      if (['S', 'C', 'T', 'P', 'B'].includes(letters[0])) {
+        slotScore += 4;
+        slotHits.push(letters[0] + ' in slot 1');
+      }
+      if (['E', 'Y', 'T', 'R', 'N'].includes(letters[4])) {
+        slotScore += 4;
+        slotHits.push(letters[4] + ' in slot 5');
+      }
+      if (['A', 'O', 'R', 'L', 'I'].includes(letters[1]) || ['A', 'O', 'R', 'I'].includes(letters[2])) {
+        slotScore += 3;
+        slotHits.push('sound middle slots');
+      }
+
+      let score = Math.round((freqSum / 46.5) * 84) + slotScore;
+      if (uniqueCount < 5) score -= (5 - uniqueCount) * 14;
+      if (vowelCount === 2 && consonantCount === 3) score += 6;
+      else if (vowelCount >= 4) score -= 12;
+      else if (vowelCount === 0) score -= 14;
+
+      score = Math.max(10, Math.min(99, score));
+      const gradeObj = computeGradeLetter(score);
+
+      // Render animated Wordle tiles
+      const tilesEl = document.getElementById('openerTiles');
+      tilesEl.innerHTML = '';
+      letters.forEach((ch, idx) => {
+        const tier = LETTER_DATA[ch] ? LETTER_DATA[ch].tier : 4;
+        const color = tier === 1 ? 'green' : tier === 2 ? 'yellow' : tier === 3 ? 'gray' : 'ash';
+        const tile = document.createElement('div');
+        tile.className = 'tile ' + color + ' flip';
+        tile.style.animationDelay = (idx * 45) + 'ms';
+        tile.textContent = ch;
+        tilesEl.appendChild(tile);
+      });
+
+      const gradeEl = document.getElementById('openerGrade');
+      gradeEl.textContent = gradeObj.letter;
+      gradeEl.className = 'grade-letter ' + gradeObj.cls;
+      document.getElementById('openerScore').textContent = '(' + score + '/100)';
+
+      const preset = PRESET_NOTES[word];
+      const tagEl = document.getElementById('openerTag');
+      const verdictEl = document.getElementById('openerVerdict');
+      const pairingEl = document.getElementById('openerPairing');
+
+      if (preset) {
+        tagEl.textContent = preset.tag;
+        tagEl.className = 'verdict-tag ' + preset.tagClass;
+        verdictEl.textContent = preset.verdict;
+        pairingEl.innerHTML = '<strong>Recommended Turn 2:</strong> ' + preset.pairText;
+      } else {
+        if (uniqueCount < 5) {
+          tagEl.textContent = 'Redundant';
+          tagEl.className = 'verdict-tag weak';
+          verdictEl.textContent = word + ' repeats a letter on Turn 1, which is rather like checking the same pocket twice for your car keys. Entertaining, perhaps, yet not terribly efficient.';
+        } else if (deadWeightCount > 0) {
+          tagEl.textContent = 'Boldly Reckless';
+          tagEl.className = 'verdict-tag weak';
+          verdictEl.textContent = word + ' drags dead-weight Scrabble letters onto the opening board. You may feel dashing, right up until Turn 5 arrives and you still have not tested R, S, or T.';
+        } else if (vowelCount >= 4) {
+          tagEl.textContent = 'Vowel Heavy';
+          tagEl.className = 'verdict-tag mixed';
+          verdictEl.textContent = word + ' spends almost the entire opening turn interviewing vowels. You will learn which rooms are rented, while knowing nothing about the house itself.';
+        } else if (score >= 85) {
+          tagEl.textContent = 'Respectable';
+          tagEl.className = 'verdict-tag strong';
+          verdictEl.textContent = word + ' is a sensible, unsentimental opener. It tests high-frequency letters cleanly and leaves you with room to maneuver on Turn 2.';
+        } else if (score >= 68) {
+          tagEl.textContent = 'Serviceable';
+          tagEl.className = 'verdict-tag mixed';
+          verdictEl.textContent = word + ' will not ruin your morning, though it does leave a few hard-working consonants idling on the curb.';
+        } else {
+          tagEl.textContent = 'Questionable';
+          tagEl.className = 'verdict-tag weak';
+          verdictEl.textContent = word + ' asks very little of the dictionary on Turn 1, and the dictionary will happily return the favor.';
+        }
+
+        const pool = ['CRONY', 'TOILS', 'LIONS', 'ROUND', 'TONER', 'SPORT', 'STERN', 'CLAMP', 'SHIRT', 'CRANE', 'SLATE'];
+        const bestPair = pool.find(p => !p.split('').some(ch => unique.has(ch))) || 'CRONY';
+        pairingEl.innerHTML = '<strong>Recommended Turn 2:</strong> Follow ' + word + ' with <strong>' + bestPair + '</strong> to test five completely fresh letters.';
+      }
+
+      // Metrics
+      document.getElementById('metricUnique').textContent = uniqueCount + ' of 5';
+      document.getElementById('metricUniqueNote').textContent = uniqueCount === 5 ? 'No repeated passengers' : 'Duplicate letters waste intel';
+
+      document.getElementById('metricBalance').textContent = consonantCount + 'C / ' + vowelCount + 'V';
+      document.getElementById('metricBalanceNote').textContent =
+        (consonantCount === 3 && vowelCount === 2) ? 'Proper structural ratio' :
+        (vowelCount >= 4) ? 'Too many vowels, too few bones' :
+        (vowelCount === 1) ? 'Consonant-heavy (Hard Mode friendly)' : 'Workable split';
+
+      document.getElementById('metricFreq').textContent = Math.round(freqSum) + ' / 50';
+      document.getElementById('metricFreqNote').textContent = workhorseCount + ' of 5 are Workhorses';
+
+      document.getElementById('metricSlots').textContent = slotScore >= 7 ? 'High' : slotScore >= 4 ? 'Moderate' : 'Low';
+      document.getElementById('metricSlotsNote').textContent = slotHits.length ? slotHits.slice(0, 2).join(', ') : 'Eccentric slot choices';
+    }
+
+    document.getElementById('presetButtons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-choice');
+      if (!btn) return;
+      document.querySelectorAll('#presetButtons .btn-choice').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('customOpenerInput').value = '';
+      document.getElementById('inputError').textContent = '';
+      gradeOpener(btn.dataset.word);
+    });
+
+    function runCustomGrade() {
+      const input = document.getElementById('customOpenerInput');
+      const err = document.getElementById('inputError');
+      const val = input.value.trim().toUpperCase();
+      if (!/^[A-Z]{5}$/.test(val)) {
+        err.textContent = 'Five letters, A through Z. No numbers, no punctuation, no bargaining.';
+        return;
+      }
+      err.textContent = '';
+      document.querySelectorAll('#presetButtons .btn-choice').forEach(b => {
+        b.classList.toggle('active', b.dataset.word === val);
+      });
+      gradeOpener(val);
+    }
+
+    document.getElementById('gradeBtn').addEventListener('click', runCustomGrade);
+    document.getElementById('customOpenerInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runCustomGrade();
+    });
+
+    /* ========================================================================
+       MODULE 2: THE 10-LETTER SWEEP & A-Z LETTER POWER MAP
+       ======================================================================== */
+    const SWEEP_PAIRS = [
+      {
+        w1: 'SLATE', w2: 'CRONY',
+        stat: 'Exposes ~91% of common Wordle solutions',
+        note: 'Covers nine of the ten Workhorses plus Y in Slot 5 (where English loves to hide it). If all ten tiles come back gray, you have already eliminated almost the entire dictionary.'
+      },
+      {
+        w1: 'CRANE', w2: 'TOILS',
+        stat: 'Exposes ~93% of common Wordle solutions',
+        note: 'Hits all ten Workhorse letters (C, R, A, N, E, T, O, I, L, S) in two turns with zero overlap. Clean, brisk, and deeply unsentimental.'
+      },
+      {
+        w1: 'TRACE', w2: 'LIONS',
+        stat: 'Exposes ~93% of common Wordle solutions',
+        note: 'The same ten Workhorse letters in a different jacket. Placing T in Slot 1 and L in Slot 1 catches a huge slice of everyday English openings.'
+      },
+      {
+        w1: 'SALET', w2: 'CRONY',
+        stat: 'Exposes ~91% of common Wordle solutions',
+        note: 'Pairs the medieval helmet with a perfectly respectable political insult. Ten distinct letters, three vowels, and Y parked right at the end.'
+      }
+    ];
+
+    function renderSweep(idx) {
+      const pair = SWEEP_PAIRS[idx];
+      document.getElementById('sweepStat').textContent = pair.stat;
+      const r1 = document.getElementById('sweepRow1');
+      const r2 = document.getElementById('sweepRow2');
+      r1.innerHTML = '';
+      r2.innerHTML = '';
+
+      pair.w1.split('').forEach(ch => {
+        const t = document.createElement('div');
+        t.className = 'tile sm green flip';
+        t.textContent = ch;
+        r1.appendChild(t);
+      });
+      pair.w2.split('').forEach(ch => {
+        const t = document.createElement('div');
+        t.className = 'tile sm yellow flip';
+        t.textContent = ch;
+        r2.appendChild(t);
+      });
+      document.getElementById('sweepNote').textContent = pair.note;
+    }
+
+    document.getElementById('sweepButtons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-choice');
+      if (!btn) return;
+      document.querySelectorAll('#sweepButtons .btn-choice').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSweep(Number(btn.dataset.pair));
+    });
+
+    const KB_ROWS = [
+      ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+      ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+      ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
+    ];
+
+    function initKeyboard() {
+      const kb = document.getElementById('letterKeyboard');
+      KB_ROWS.forEach(row => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'kb-row';
+        row.forEach(ch => {
+          const info = LETTER_DATA[ch];
+          const btn = document.createElement('button');
+          btn.className = 'kb-key tier-' + info.tier;
+          if (ch === 'E') btn.classList.add('selected');
+          btn.textContent = ch;
+          btn.dataset.letter = ch;
+          btn.addEventListener('click', () => selectLetter(ch));
+          rowEl.appendChild(btn);
+        });
+        kb.appendChild(rowEl);
+      });
+    }
+
+    function selectLetter(ch) {
+      document.querySelectorAll('.kb-key').forEach(k => {
+        k.classList.toggle('selected', k.dataset.letter === ch);
+      });
+      const info = LETTER_DATA[ch];
+      const color = info.tier === 1 ? 'green' : info.tier === 2 ? 'yellow' : info.tier === 3 ? 'gray' : 'ash';
+      const tile = document.getElementById('readoutTile');
+      tile.textContent = ch;
+      tile.className = 'tile ' + color + ' flip';
+      document.getElementById('readoutTitle').textContent = ch + ': ' + info.label;
+      document.getElementById('readoutMeta').textContent = 'Most frequent in ' + info.slots;
+      document.getElementById('readoutBody').textContent = info.tip;
+    }
+
+    /* ========================================================================
+       MODULE 3: THE TRAP-BREAKER DRILL
+       ======================================================================== */
+    const DRILLS = [
+      {
+        caption: 'Normal Mode / Turn 3 (3 Guesses Left)',
+        heading: 'The _ATCH Trap',
+        prompt: 'You guessed LATCH and landed four glowing greens (A-T-C-H). Six rhymes remain (BATCH, CATCH, HATCH, MATCH, PATCH, WATCH). Which guess keeps your streak out of the ditch?',
+        board: [
+          { word: 'L A T C H', colors: ['gray', 'green', 'green', 'green', 'green'] }
+        ],
+        candidates: ['BATCH', 'CATCH', 'HATCH', 'MATCH', 'PATCH', 'WATCH'],
+        options: [
+          {
+            word: 'MATCH',
+            sub: 'Guess M directly (1-in-6 gamble)',
+            isBest: false,
+            resultRow: { word: 'M A T C H', colors: ['gray', 'green', 'green', 'green', 'green'] },
+            after: ['BATCH', 'CATCH', 'HATCH', 'PATCH', 'WATCH'],
+            feedback: 'A classic act of optimism. MATCH only crosses off one word, leaving five suspects and two guesses. That is not deduction; that is praying.'
+          },
+          {
+            word: 'WIMPY',
+            sub: 'Burner word testing W, M, and P at once',
+            isBest: true,
+            resultRow: { word: 'W I M P Y', colors: ['gray', 'gray', 'gray', 'yellow', 'gray'] },
+            after: ['PATCH'],
+            feedback: 'Cold-blooded and effective. WIMPY (yes, it feels slightly undignified to type) tests W, M, and P in a single turn. Here P lights up yellow, handing you PATCH on Turn 4. Even if all three miss, you cut the trap in half.'
+          },
+          {
+            word: 'WATCH',
+            sub: 'Guess W directly (1-in-6 gamble)',
+            isBest: false,
+            resultRow: { word: 'W A T C H', colors: ['gray', 'green', 'green', 'green', 'green'] },
+            after: ['BATCH', 'CATCH', 'HATCH', 'MATCH', 'PATCH'],
+            feedback: 'Still a coin flip with bad odds. Testing one consonant per turn is how streaks quietly expire on Turn 6.'
+          }
+        ]
+      },
+      {
+        caption: 'Normal Mode / Turn 3 (3 Guesses Left)',
+        heading: 'The _IGHT Trap',
+        prompt: 'NIGHT gave you four green tiles (I-G-H-T), courtesy of a medieval spelling convention that refuses to die. Seven candidates remain (FIGHT, LIGHT, MIGHT, RIGHT, SIGHT, TIGHT, WIGHT). Your move.',
+        board: [
+          { word: 'N I G H T', colors: ['gray', 'green', 'green', 'green', 'green'] }
+        ],
+        candidates: ['FIGHT', 'LIGHT', 'MIGHT', 'RIGHT', 'SIGHT', 'TIGHT', 'WIGHT'],
+        options: [
+          {
+            word: 'FIGHT',
+            sub: 'Guess F directly (1-in-7 gamble)',
+            isBest: false,
+            resultRow: { word: 'F I G H T', colors: ['gray', 'green', 'green', 'green', 'green'] },
+            after: ['LIGHT', 'MIGHT', 'RIGHT', 'SIGHT', 'TIGHT', 'WIGHT'],
+            feedback: 'Brave, yet doomed. Missing FIGHT leaves six rhymes standing and only two turns left on the clock.'
+          },
+          {
+            word: 'SIGHT',
+            sub: 'Guess S directly (1-in-7 gamble)',
+            isBest: false,
+            resultRow: { word: 'S I G H T', colors: ['gray', 'green', 'green', 'green', 'green'] },
+            after: ['FIGHT', 'LIGHT', 'MIGHT', 'RIGHT', 'TIGHT', 'WIGHT'],
+            feedback: 'Same trap, different letter. Never march into a seven-word rhyme family one consonant at a time.'
+          },
+          {
+            word: 'FLUSH',
+            sub: 'Burner word testing F, L, and S together',
+            isBest: true,
+            resultRow: { word: 'F L U S H', colors: ['gray', 'yellow', 'gray', 'gray', 'yellow'] },
+            after: ['LIGHT'],
+            feedback: 'Exactly right. FLUSH sweeps F, L, and S in a single turn. The yellow L settles the matter immediately (LIGHT on Turn 4), and even a blank row would clear three suspects at once.'
+          }
+        ]
+      },
+      {
+        caption: 'Hard Mode / Turn 2 (Burner Words Forbidden)',
+        heading: 'The Hard Mode _O_E_ Dilemma',
+        prompt: 'You opened with MODEL (O and E green; M, D, L gray). Hard Mode forbids burner words, so you must keep O in Slot 2 and E in Slot 4. Pick the guess that tests the strongest remaining consonants without walking into a dead end.',
+        board: [
+          { word: 'M O D E L', colors: ['gray', 'green', 'gray', 'green', 'gray'] }
+        ],
+        candidates: ['TONER', 'POWER', 'ROVER', 'COVER', 'HOVER', 'SOWER', 'TOWER', 'BOXER'],
+        options: [
+          {
+            word: 'BOXER',
+            sub: 'Tests B, X, and R (wastes a slot on X)',
+            isBest: false,
+            resultRow: { word: 'B O X E R', colors: ['gray', 'green', 'gray', 'green', 'green'] },
+            after: ['TONER', 'POWER', 'ROVER', 'COVER', 'HOVER', 'SOWER', 'TOWER'],
+            feedback: 'Spending Slot 3 on X is an expensive hobby. You learned R is at the end, while leaving seven candidates untouched.'
+          },
+          {
+            word: 'HOVER',
+            sub: 'Tests H, V, and R (risks locking into _OVER)',
+            isBest: false,
+            resultRow: { word: 'H O V E R', colors: ['gray', 'green', 'gray', 'green', 'green'] },
+            after: ['TONER', 'POWER', 'SOWER', 'TOWER', 'BOXER'],
+            feedback: 'Too narrow. V is a specialist letter, and if it turns green you are suddenly trapped guessing COVER and ROVER one at a time.'
+          },
+          {
+            word: 'TONER',
+            sub: 'Tests T, N, and R (three Workhorse consonants)',
+            isBest: true,
+            resultRow: { word: 'T O N E R', colors: ['green', 'green', 'green', 'green', 'green'] },
+            after: ['TONER'],
+            feedback: 'The disciplined Hard Mode play. TONER tests three Workhorse consonants (T, N, R) at once. Even when it misses, it clears far more ground than gambling on V or X.'
+          }
+        ]
+      }
+    ];
+
+    let activeDrill = 0;
+    const solvedDrills = [false, false, false];
+
+    function renderDrill(idx) {
+      activeDrill = idx;
+      const d = DRILLS[idx];
+
+      document.querySelectorAll('#drillTabs .btn-choice').forEach((tab, i) => {
+        tab.classList.toggle('active', i === idx);
+      });
+
+      document.getElementById('drillCaption').textContent = d.caption;
+      document.getElementById('drillHeading').textContent = d.heading;
+      document.getElementById('drillPrompt').textContent = d.prompt;
+
+      renderBoard(d.board, null);
+
+      document.getElementById('candHeading').textContent = 'Remaining Suspects (' + d.candidates.length + '):';
+      const candEl = document.getElementById('candList');
+      candEl.innerHTML = '';
+      d.candidates.forEach(c => {
+        const span = document.createElement('span');
+        span.className = 'cand-item';
+        span.textContent = c;
+        candEl.appendChild(span);
+      });
+
+      const choicesEl = document.getElementById('drillChoices');
+      choicesEl.innerHTML = '';
+      d.options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML =
+          '<div><div class="choice-word">' + opt.word + '</div><div class="choice-sub">' + opt.sub + '</div></div>' +
+          '<span style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;">Play</span>';
+        btn.addEventListener('click', () => handleDrillPick(idx, optIdx, btn));
+        choicesEl.appendChild(btn);
+      });
+
+      const fb = document.getElementById('drillFeedback');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+    }
+
+    function renderBoard(rows, extraRow) {
+      const el = document.getElementById('drillBoard');
+      el.innerHTML = '';
+      const all = extraRow ? rows.concat([extraRow]) : rows;
+      all.forEach((row, rIdx) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'tile-row';
+        row.word.split(' ').forEach((ch, cIdx) => {
+          const tile = document.createElement('div');
+          const color = row.colors[cIdx] || '';
+          const animate = extraRow && rIdx === all.length - 1 ? ' flip' : '';
+          tile.className = 'tile sm ' + color + animate;
+          tile.textContent = ch.trim();
+          rowDiv.appendChild(tile);
+        });
+        el.appendChild(rowDiv);
+      });
+    }
+
+    function handleDrillPick(drillIdx, optIdx, btn) {
+      const d = DRILLS[drillIdx];
+      const opt = d.options[optIdx];
+
+      document.querySelectorAll('#drillChoices .choice-btn').forEach(b => {
+        b.classList.remove('best', 'suboptimal');
+      });
+      btn.classList.add(opt.isBest ? 'best' : 'suboptimal');
+
+      renderBoard(d.board, opt.resultRow);
+
+      document.getElementById('candHeading').textContent =
+        'Suspects Left After ' + opt.word + ' (' + opt.after.length + '):';
+      const candEl = document.getElementById('candList');
+      candEl.innerHTML = '';
+      d.candidates.forEach(c => {
+        const span = document.createElement('span');
+        const survived = opt.after.includes(c);
+        span.className = 'cand-item ' + (survived ? 'left' : 'out');
+        span.textContent = c;
+        candEl.appendChild(span);
+      });
+
+      const fb = document.getElementById('drillFeedback');
+      fb.className = 'feedback-box visible ' + (opt.isBest ? 'best' : 'suboptimal');
+      fb.textContent = opt.feedback;
+
+      if (opt.isBest) {
+        solvedDrills[drillIdx] = true;
+        updateDrillScore();
+      }
+    }
+
+    function updateDrillScore() {
+      const count = solvedDrills.filter(Boolean).length;
+      document.getElementById('drillScore').textContent = count + ' / 3 Cleared';
+    }
+
+    document.getElementById('drillTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-choice');
+      if (!btn) return;
+      renderDrill(Number(btn.dataset.idx));
+    });
+
+    document.getElementById('resetDrillBtn').addEventListener('click', () => {
+      solvedDrills.fill(false);
+      updateDrillScore();
+      renderDrill(activeDrill);
+    });
+
+    /* ========================================================================
+       NAVIGATION HIGHLIGHT & INIT
+       ======================================================================== */
+    function updateActiveNav() {
+      const ids = ['opener-lab', 'letter-sweep', 'trap-drill', 'six-rules'];
+      let current = ids[0];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) current = id;
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      gradeOpener('SLATE');
+      renderSweep(0);
+      initKeyboard();
+      selectLetter('E');
+      renderDrill(0);
+      updateActiveNav();
+    });
+  </script>
+</body>
+</html>

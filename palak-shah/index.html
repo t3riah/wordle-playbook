@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palak Shah and the list that makes Wordle work</title>
+<meta name="description" content="How the Wordle answer list was made, one word at a time, and the person who made it.">
+<link rel="canonical" href="https://wordle.no13thfloor.org/palak-shah/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Palak Shah and the list that makes Wordle work">
+<meta property="og:description" content="How the Wordle answer list was made, one word at a time, and the person who made it.">
+<meta property="og:url" content="https://wordle.no13thfloor.org/palak-shah/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Layout: one reading column, a worked board as the hero, figures built from real tiles and bars. */
+  --bg: #F1F4EF;
+  --panel: #E5ECE3;
+  --ink: #14211A;
+  --ink2: #46564D;
+  --rule: #C7D3CA;
+  --accent: #1C5A3A;
+  --accent-soft: #CFE2D5;
+  --gn: #4F8A4B;
+  --ye: #A58A24;
+  --gr: #6C7074;
+  --nu: #FFFFFF;
+  --bad: #9B2C2C;
+  --display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Literata', Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1612;
+    --panel: #18221C;
+    --ink: #E4ECE6;
+    --ink2: #A5B5AB;
+    --rule: #2B3B32;
+    --accent: #7CC59A;
+    --accent-soft: #1F3528;
+    --gn: #538D4E;
+    --ye: #B59F3B;
+    --gr: #4A4D50;
+    --nu: #121A15;
+    --bad: #E49A9A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1612;
+  --panel: #18221C;
+  --ink: #E4ECE6;
+  --ink2: #A5B5AB;
+  --rule: #2B3B32;
+  --accent: #7CC59A;
+  --accent-soft: #1F3528;
+  --gn: #538D4E;
+  --ye: #B59F3B;
+  --gr: #4A4D50;
+  --nu: #121A15;
+  --bad: #E49A9A;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 46rem; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0 0 1.1rem; max-width: 38rem; text-wrap: pretty; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+
+h1 {
+  font-size: clamp(2.1rem, 1.2rem + 4.4vw, 3.7rem);
+  font-weight: 700; line-height: 1.04; letter-spacing: -0.025em;
+  max-width: 17ch;
+}
+.standfirst { font-size: 1.2rem; line-height: 1.55; margin-top: 1.4rem; max-width: 36rem; color: var(--ink2); }
+.companion { font-family: var(--display); font-size: 0.95rem; color: var(--ink2); margin-top: 1rem; }
+h2 { font-size: clamp(1.45rem, 1.1rem + 1.5vw, 1.95rem); line-height: 1.15; font-weight: 650; letter-spacing: -0.015em; max-width: 24ch; margin: 3rem 0 1.1rem; }
+ul { margin: 0 0 1.1rem; padding-left: 1.2rem; max-width: 38rem; }
+li { margin-bottom: 0.65rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Palak Shah and the list that makes Wordle work</h1>
+<p class="standfirst"><em>The game’s name is a pun on Josh Wardle’s surname. The words it asks you to find were sorted, one at a time, by his partner.</em></p>
+<p class="companion"><a href="/">The Wordle Playbook</a></p>
+<p>Try a word. THURL.</p>
+<p>If you don’t know it, you are in good company, and you would have had every right to be annoyed if a game had demanded it. A thurl is the hip joint of a cow. It is a real word, and the original version of Wordle accepted it as a guess. It was never once the answer.</p>
+<p>That small fact explains a lot about why a game of five letters and six guesses became a daily habit for millions of people. At some point before Wordle went public, someone decided which five-letter words belonged in front of you and which did not. Most players can name the man who built the game. Far fewer can name the person who sorted thurl, and the roughly thirteen thousand words around it, into the ones you would be asked for and the ones you would not.</p>
+<p>Her name is Palak Shah.</p>
+<h2>A gift, twice</h2>
+<p>Josh Wardle, a Welsh software engineer living in New York, made the first version of Wordle in 2013. He called it Mr. Bugs’ Wordy Nugz, and it took its feedback idea from the color-matching game Mastermind. His friends were unimpressed, Wardle later told a reporter, and he scrapped it.</p>
+<p>Then the pandemic arrived. Wardle and his partner, Palak Shah, “got really into” the New York Times Spelling Bee and the daily crossword. “So I wanted to come up with a game that she would enjoy,” Wardle said. He went back to the old idea.</p>
+<p>By January 2021 the game was on the web, and the only two people who knew about it were Wardle and Shah. They played it in secret from January to June. Eventually he showed it to his family, where it spread through a WhatsApp group, and in October 2021 he released it to the public. The rule of one puzzle a day was an idea he took in part from the Spelling Bee.</p>
+<p>The game started as a present, and Shah was its first player. Wardle has also said she played a key role in getting it ready for everyone else.</p>
+<h2>The problem with a dictionary</h2>
+<p>The early version of the game drew its answers from every five-letter word in the English language, about 13,000 of them. The flaw showed up when a real person played it. Shah struggled with many of the obscure words, and the guessing began to feel as haphazard as it does in Mastermind.</p>
+<p>A guessing game works only when the answer can be reached by reasoning. Each color you see is supposed to shrink the field, and when the answer finally arrives you should recognize it. If the answer is a word you have never met, the reasoning stops mattering. You were never going to find it, and no amount of cleverness would have helped.</p>
+<p>The fix was to ask the list a different question. Instead of which words exist, Wardle needed to know which words an ordinary player knows. The person he asked was Shah.</p>
+<h2>One word at a time</h2>
+<p>Wardle built a small app for the job. It showed Shah a five-letter word, one at a time, with three buttons underneath: “I know,” “I dono,” and “I mayb kno.” PC Gamer, which reported on the original list, names ZIZEL and DITTS among the words it contained.</p>
+<p>Shah sorted the words into three groups: the ones she knew, the ones she did not, and the ones she might have known.</p>
+<p>Depending on the account, the starting list held about 13,000 words (Wikipedia) or about 12,000 (early press reports), and every one needed an answer. Wikipedia describes the next step as shared work, with the smaller list chosen by Wardle and Shah as they filtered the lists she had made. Early reports put the result at about 2,500 words. Wikipedia says Wardle was aiming for about 2,000, which would last roughly five years at one puzzle a day. The list that shipped held 2,315.</p>
+<p>The figures differ from source to source. The work they describe is the same: a person looked at thousands of words one by one and said whether she knew each of them.</p>
+<h2>What the list does</h2>
+<p>The original game accepts 12,972 five-letter words as guesses. Only 2,315 of them, about 18 percent, could ever be the answer. The other 10,657 can be typed in and will never be asked of you. CRWTH, a Welsh stringed instrument, is one of them.</p>
+<p>The game never mentions this split. You do not see the answer list, and you feel its effect only indirectly: a word you miss tends to be a word you know. You find it a minute later, or someone tells you, and it turns out to have been familiar all along. That feeling is a plausible reason people come back the next morning. A word you could never have found would give them no reason to.</p>
+<p>The two lists also hand players a tool. A guess does not have to be a possible answer, so a strange word can be played purely to learn which letters are in play. The guess list is large and the answer list is small, and strong players use both.</p>
+<h2>Six years of mornings</h2>
+<p>At one word a day, 2,315 answers is a little over six years of puzzles. The game’s growth was far faster than that. On November 1, 2021, Wordle had 90 players. By January 2, 2022, it had more than 300,000, and about a week later more than two million. Between January 1 and January 13, players posted 1.2 million results on Twitter, shared as small grids of colored squares that showed how a game had gone without giving away the word.</p>
+<p>On January 31, 2022, the New York Times announced that it had bought the game, for an undisclosed price in the low seven figures. In 2023 Wordle logged 4.8 billion plays.</p>
+<p>The list Wardle and Shah made carried the game through the sale. The Times removed a handful of words from it, among them “slave” and “lynch,” which were judged insensitive, and “fibre,” a British spelling. It removed “fetus” in May 2022. By July 2022 seven words had been taken out of the original 2,315. TechRadar reported that on the game’s 646th day, a solution appeared for the first time that was not among the words Wardle had compiled. It had been chosen by the game’s first editor. According to Wikipedia, the editor selects each day’s word from a curated list of 2,309 words.</p>
+<p>By TechRadar’s count, then, every answer for the game’s first 646 days came from the list that Wardle and Shah compiled. That puzzle, number 646 on March 27, 2023, was GUANO.</p>
+<p>The list has not stayed whole since. SNAFU followed in puzzle 659, and the fan-run tracker Wordle Tools counted four such answers in 2023 and six in 2024. By mid-December 2026 it listed 102 answers added since the Times took over, counting some that were scheduled but not yet played. A December 14 analysis by Words Corner counted 59 answers from outside the list in 2026 alone, against 29 in all earlier years combined, and called 46 of the 59 rare words. Other trackers use other cutoffs, and the Times has not published its list, so treat any total as an estimate. Then, on February 2, 2026, the Times began reusing earlier answers. It had announced the change in its Gameplay newsletter on January 28, and the first word it brought back was CIGAR, the very first Wordle answer. By mid-December, trackers counted 33 answers that had come back. Coverage tied the change to the original list running low, and reusing answers lets the game continue indefinitely.</p>
+<h2>The short version</h2>
+<p>In most tellings, Shah is the person the game was made for, and every source agrees on that. Several go further. Wikipedia’s entry on Wardle says she “played a vital role in the game’s development before it went public.” NPR reported in January 2022 that she “also helped with some of the development.” Wardle told reporters she had a key role in getting the game ready for the public.</p>
+<p>She talks about it with modesty. As of early 2022 she started each day with the Spelling Bee, which she said “gets her mind right for Wordle,” and she said of Wardle building the game for her, “It’s really sweet. This is definitely how Josh shows his love.” On an NPR puzzle segment, when she was told “we have you to thank for Wordle,” she answered, “I’m happy to share it with the world.”</p>
+<p>None of this is a complaint about Wardle, who has credited her role. The imbalance is one of proportion. A story with room for a sale, a pun and billions of plays tends to give her a clause: he made it for his partner, who loved word games. That sentence is true. It also leaves out that the list she sorted is much of the reason the game feels fair.</p>
+<p>The name of the game puns on his surname, and it is a good pun. Hers is not part of the name, and it belongs somewhere in the story.</p>
+<h2>What her list tells you at the keyboard</h2>
+<p>The list has habits, and a few of them are worth knowing. The counts below come from the original 2,315 answers.</p>
+<ul>
+<li>Plurals and past tenses are rare. Only 36 answers end in S, and 23 end in ED.</li>
+<li>Endings repeat. About one answer in three ends in E or Y, and S is the most common first letter, at 15.8 percent.</li>
+<li>A candidate that sounds like something you have only read in a crossword is a long shot. The list was built from words a person recognized.</li>
+</ul>
+<p>The companion page, <a href="/">The Wordle Playbook</a>, works through these numbers with charts and a worked game.</p>
+<p>The next time a word lands and you realize you almost had it, remember where it came from. Someone sat with a list of thousands of words and decided, one at a time, whether she knew them. The ones she did are the ones you get to find.</p>
+<p>Josh Wardle built the game. Palak Shah sorted the words it asks you to find.</p>
+<h2>Sources and method</h2>
+<p>The history comes from Wikipedia’s entries on Wordle and Josh Wardle, from WION’s January 4, 2022 interview piece (the source for the Wardle and Shah quotes, the 2013 prototype and the family WhatsApp group), from two NPR reports of January 2022, from PC Gamer’s report on the original word list, from TechRadar’s coverage of the first two answers that were not on Wardle’s list, and, for the later changes, from RTÉ, Beebom, NME, an arXiv paper on Wordle heuristics, the Wordle Tools tracker, and Words Corner’s December 14 analysis, which is quoted here from excerpts of the article. The Times has not published its current answer list, so the counts of outside answers and repeats come from independent trackers and are estimates. NME carries early-press wording about the size of the list that matches WION’s.</p>
+<p>The size of the list varies by source. Early press reported roughly 12,000 words narrowed to about 2,500, while Wikipedia gives about 13,000 words and a target near 2,000. This article gives both and treats neither as exact.</p>
+<p>PC Gamer names ZIZEL and DITTS as words from the original list. It does not name Palak Shah, so the article credits her through Wardle’s own statements, NPR and Wikipedia instead.</p>
+<p>The counts in the article (12,972 accepted guesses, 2,315 answers, 36 answers ending in S, 23 ending in ED, S opening 15.8 percent of answers, E and Y ending about 34 percent) were computed from the original two lists as published in the npm package wordle-words. Details about where Wardle and Shah lived, how long the sorting took, and who proposed each word were not found in any source, so they are left out. Figures about the New York Times word lists were checked on December 17, 2026.</p>
+</main>
+</body>
+</html>
